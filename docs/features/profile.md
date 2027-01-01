@@ -98,7 +98,7 @@
 | 自分のプロフィールを見る | `GET /api/me/profile` | なし | ユーザーID、表示名、ひとこと、アバター |
 | 変える | `PATCH /api/me/profile` | 表示名、ひとこと | 変わったプロフィール |
 | アバターを変える・外す | `PUT /api/me/avatar`・`DELETE /api/me/avatar` | 画像1つ | 終わったこと |
-| ほかの人を見る | `GET /api/workspaces/{id}/members/{ユーザーの番号}` | なし | 表示名、ひとこと、アバター、状態 |
+| ほかの人を見る | `GET /api/workspaces/{id}/members/{ユーザーの番号}` | なし | ユーザーID、表示名、ひとこと、アバター、状態 |
 | アバターの画像 | `GET /api/workspaces/{id}/members/{ユーザーの番号}/avatar` | なし | 画像 |
 
 | 届ける知らせ | いつ | 中身 | 受け取れる人 |
