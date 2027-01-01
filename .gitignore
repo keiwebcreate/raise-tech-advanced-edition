@@ -1,0 +1,16 @@
+# Claude Code の設定・引き継ぎメモ・計画（Git に入れない。ユーザーの指示）
+.claude/
+/docs/handoff.md
+/docs/plan/
+
+# 秘密の情報（環境変数のファイル）
+.env
+.env.*
+!.env.example
+
+# claude-security の結果
+CLAUDE-SECURITY-*/
+
+# OS が作るファイル
+.DS_Store
+Thumbs.db
