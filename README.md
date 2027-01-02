@@ -76,17 +76,20 @@ A-01〜A-04 と A-06〜A-12 は、基本の20項目ができた後に作りま�
 
 ## 技術スタック
 
-使う技術の組み合わせです。細かいバージョン番号は、環境構築のときに確かめて決めます。
+使う技術の組み合わせです。公式資料で確認した版を示し、環境構築で実際に動いた版を技術スタック設計書に記録します。
 
 | 分類 | 技術 |
 |---|---|
-| サーバー | Java 25 LTS（長く修正が続く版）・Spring Boot 4.2 系・Gradle |
-| データベース | PostgreSQL・Flyway（表の変更履歴を管理）・jOOQ（SQL を安全に組み立てる） |
-| 画面 | React・Vite 8・TypeScript・Node.js 26・Tailwind CSS・Zustand・React Router（必要に応じて shadcn/ui） |
-| リアルタイム通信 | Spring WebSocket（つないだまますぐ送り合う通信）・STOMP（送り先などを決める約束ごと）・`@stomp/stompjs`（SockJS〈WebSocket の代わりを用意する部品〉なし。最初はサーバー1台のメモリ内で配る） |
-| 認証 | Spring Security・独自の JWT（ログインの証明書）・HttpOnly Cookie（画面の JavaScript から読めない保存場所）・CSRF 対策（別のサイトから勝手に操作させる攻撃を防ぐ） |
-| ファイル保存 | AWS S3（クラウドのファイル置き場。開発中は、パソコンの中で道具を動かす Docker の S3Mock） |
-| メール送信（【追加】A-05） | 開発中は Docker の Mailpit（外へ送らずに受け止める、仮想の受信箱）。AWS で確かめるときの送り方は、インフラ構成で決める |
+| サーバー | Java 25 LTS（Temurin 25.0.5.1+2）・Spring Boot 4.2.1・Gradle 9.9.4。動画検査は同じコンテナの FFmpeg / ffprobe 8.0.1 |
+| データベース | PostgreSQL 18.7・Flyway 12.11.0（表の変更履歴を管理）・jOOQ 3.21.10（SQL を安全に組み立てる） |
+| 画面 | React 19.3.1・Vite 8.4.6・TypeScript 7.1.2・Node.js 26.15.1 / npm 11.21.3・Tailwind CSS 4.3.5・Zustand 5.1.1・React Router 8.5.5（必要に応じて shadcn/ui） |
+| リアルタイム通信 | Spring WebSocket 7.1.1（つないだまますぐ送り合う通信）・STOMP 1.2（送り先などを決める約束ごと）・`@stomp/stompjs` 7.5.0。素の WebSocket でつなぎ、最初はサーバー1台のメモリ内で配る |
+| 認証 | Spring Security 7.2.1・独自の JWT（ログインの証明書）・HttpOnly Cookie（画面の JavaScript から読めない保存場所）・CSRF 対策（別のサイトから勝手に操作させる攻撃を防ぐ） |
+| ファイル保存 | AWS S3（クラウドのファイル置き場）・AWS SDK for Java v2 2.61.10。開発中は S3Mock 5.2.3 |
+| メール送信（【追加】A-05） | 開発中は Mailpit 1.35.1（外へ送らずに受け止める、仮想の受信箱）。AWS で確かめるときの送り方は、インフラ構成で決める |
+| 開発環境 | Docker Compose でサーバー・画面・PostgreSQL・S3Mock・Mailpit をまとめて動かす。Node.js と PostgreSQL のイメージは Debian 13（trixie） |
+| テスト | JUnit Jupiter 6.1.3・Vitest 5.1.2・React Testing Library 16.3.3・Playwright 1.66.1 |
+| 画面コードの点検 | Oxlint 1.100.0 で書き方を点検し、Prettier 3.10.3 で書式をそろえる |
 | キャッシュ | 初期開発と AWS デプロイでは、Spring Cache も Redis も使わない。デプロイが終わった後に、ローカル（自分のパソコンの中）で試すだけ |
 | 自動チェックと自動デプロイ | GitHub Actions による CI（変更のたびの自動チェック）。CD（サーバーへの自動配置）は AWS デプロイの直前ごろに入れ、`main` から `release` へのマージで動かす |
 
@@ -131,7 +134,7 @@ RaiseChat は、**TDD（テスト駆動開発）** で作ります。先に失�
 - [機能定義書](docs/features.md)：機能ごとに、どう動けば正しいか
 - [画面設計書](docs/screen-design.md)：どの画面の、どこから使い、何と表示するか
 - [DB 設計書](docs/database-design.md)：どのデータをどこに入れ、どうつなぎ、いつ消すか
-- 技術スタック（予定）
+- [技術スタック](docs/tech-stack.md)：どの道具のどの版を使い、どう動かし、どう確かめるか
 - インフラ構成（予定）
 - 詳細設計書（予定）
 - デプロイ手順書（予定）
